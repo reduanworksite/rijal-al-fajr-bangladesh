@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-bengali: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-english: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-emerald-deep: #064e3b;
+  --color-emerald-brand: #059669;
+  --color-gold: #d4af37;
+  --color-gold-soft: #f5d78e;
+  --color-cream: #f8f5ed;
+  --color-midnight: #071d29;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-bengali);
+  background: #f8f5ed;
+  color: #122019;
+}
+
+.dark body {
+  background: #071d29;
+  color: #eef4f1;
+}
+
+::selection {
+  background: #059669;
+  color: #fff;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Islamic geometric pattern (CSS only, subtle) */
+.pattern-arch {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18) 0, transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 14px);
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #d4af37, #f5d78e 45%, #b45309);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgba(6, 78, 59, 0.35);
+}
+
+input, select, textarea {
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+/* Splash animations */
+@keyframes sunrise-rise {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes splash-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-sunrise { animation: sunrise-rise 0.9s ease both; }
+.animate-splash-fade { animation: splash-fade 0.7s ease both; }
+.animate-float-slow { animation: float-slow 3.5s ease-in-out infinite; }
